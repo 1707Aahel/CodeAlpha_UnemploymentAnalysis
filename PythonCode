@@ -1,0 +1,31 @@
+import matplotlib.pyplot as plt
+
+# Manual data entry
+years = [2019, 2020, 2021, 2022]
+unemployment_rate = [3.7, 8.1, 5.3, 3.6]
+
+# Print data
+print("Unemployment Data:")
+for y, u in zip(years, unemployment_rate):
+    print(f"{y}: {u}%")
+
+# Plot unemployment trend
+plt.figure(figsize=(8,5))
+plt.plot(years, unemployment_rate, marker='o', linestyle='-', color='blue', label="Unemployment Rate (%)")
+
+# Highlight Covid impact (2020–2021)
+plt.axvspan(2020, 2021, color='red', alpha=0.2, label="Covid-19 Period")
+
+# Titles and labels
+plt.title("Unemployment Rate Trends (2019–2022)")
+plt.xlabel("Year")
+plt.ylabel("Unemployment Rate (%)")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# Insights
+highest_rate = max(unemployment_rate)
+lowest_rate = min(unemployment_rate)
+print(f"\nHighest Unemployment: {highest_rate}% in {years[unemployment_rate.index(highest_rate)]}")
+print(f"Lowest Unemployment: {lowest_rate}% in {years[unemployment_rate.index(lowest_rate)]}")
